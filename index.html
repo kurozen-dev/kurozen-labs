@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08070d">
+  <meta name="description" content="KUROZEN Keyboard — a smarter, smoother and more personal typing experience for Android.">
+  <title>KUROZEN Keyboard — Designed for what's next.</title>
+  <style>
+    :root {
+      --bg: #08070d; --panel: rgba(255,255,255,.055); --line: rgba(255,255,255,.11);
+      --text: #f7f5ff; --muted: #aaa5b8; --purple: #a78bfa; --violet: #7652e8;
+      --max: 1160px; --radius: 26px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 80% 5%, rgba(111,70,220,.22), transparent 34%),
+        radial-gradient(ellipse at 8% 42%, rgba(78,50,150,.13), transparent 35%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(22px);
+      background: rgba(8,7,13,.72); border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner { height: 76px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.16em; font-size:14px; }
+    .brand img { width:34px; height:34px; object-fit:contain; }
+    .links { display:flex; align-items:center; gap:30px; color:var(--muted); font-size:13px; }
+    .links a:hover { color:white; }
+    .nav-cta, .primary, .secondary {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:999px;
+      padding:13px 20px; font-weight:700; font-size:13px; transition:.25s ease; cursor:pointer;
+    }
+    .nav-cta, .primary { color:white; background:linear-gradient(135deg,#9b7bff,#6541d8); box-shadow:0 8px 30px rgba(117,78,230,.24); }
+    .nav-cta:hover, .primary:hover { transform:translateY(-3px); box-shadow:0 13px 38px rgba(117,78,230,.38); }
+    .secondary { border:1px solid var(--line); background:rgba(255,255,255,.045); color:#eeeaf8; }
+    .secondary:hover { background:rgba(255,255,255,.09); transform:translateY(-2px); }
+    .hero { min-height:620px; display:flex; align-items:center; padding:90px 0 105px; }
+    .eyebrow { color:#c0aaff; text-transform:uppercase; letter-spacing:.22em; font-size:10px; font-weight:800; display:flex; align-items:center; gap:10px; }
+    .eyebrow:before { content:""; width:24px; height:1px; background:var(--purple); }
+    h1 { font-size:clamp(48px,7.4vw,88px); line-height:.99; letter-spacing:-.075em; margin:23px 0; max-width:700px; }
+    h1 span { background:linear-gradient(100deg,#fff 15%,#b69aff 65%,#8060e8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); line-height:1.8; font-size:16px; max-width:520px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+    .micro { color:#777184; font-size:11px; margin-top:22px; } 50%{transform:rotate(-3deg) translateY(-14px)} }
+    section { padding:100px 0; }
+    .section-head { max-width:650px; margin-bottom:42px; }
+    h2 { font-size:clamp(34px,5vw,55px); letter-spacing:-.06em; line-height:1.05; margin:15px 0; }
+    .section-head p, .feature p { color:var(--muted); line-height:1.75; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .feature { padding:27px; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025)); min-height:220px; transition:.3s; }
+    .feature:hover { transform:translateY(-6px); border-color:rgba(174,145,255,.4); background:rgba(139,104,235,.09); }
+    .feature-icon { width:43px; height:43px; border:1px solid rgba(184,158,255,.25); background:rgba(139,104,235,.13); border-radius:14px; display:grid; place-items:center; color:#c7b2ff; font-size:20px; }
+    .feature h3 { font-size:17px; margin:22px 0 8px; }
+    .feature p { font-size:13px; margin:0; }
+    .showcase-band { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; padding:35px; border:1px solid var(--line); border-radius:32px; background:linear-gradient(120deg,rgba(123,82,218,.15),rgba(255,255,255,.025)); }
+    .visual-placeholder { min-height:300px; border-radius:22px; border:1px dashed rgba(194,170,255,.3); background:radial-gradient(circle at 50% 45%,rgba(137,96,239,.2),transparent 60%),rgba(0,0,0,.16); display:grid; place-items:center; color:#9f91ba; text-align:center; padding:25px; }
+    .visual-placeholder img { max-width:100%; max-height:300px; object-fit:contain; }
+    .checklist { list-style:none; padding:0; margin:25px 0; display:grid; gap:13px; color:#d8d2e4; font-size:14px; }
+    .checklist li:before { content:"✦"; color:#b69aff; margin-right:12px; }
+    .download { text-align:center; padding:70px 28px; border:1px solid rgba(174,145,255,.2); border-radius:34px; background:radial-gradient(ellipse at 50% 0%,rgba(121,78,220,.23),transparent 65%),rgba(255,255,255,.035); }
+    .download p { color:var(--muted); max-width:520px; margin:0 auto 28px; line-height:1.7; }
+    footer { border-top:1px solid var(--line); padding:30px 0; color:#80798e; font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    .install-guide { padding-top: 35px; }
+    .guide-visual { width:100%; display:block; border:1px solid rgba(174,145,255,.2); border-radius:24px; box-shadow:0 24px 70px rgba(0,0,0,.35); }
+
+
+    .install-photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:28px 0 10px; align-items:start; }
+    .install-photo { min-width:0; margin:0; padding:16px; border:1px solid rgba(174,145,255,.22); border-radius:22px; background:rgba(255,255,255,.035); }
+    .install-photo h3 { margin:0 0 7px; font-size:16px; }
+    .install-photo > p { margin:0 0 14px; color:var(--muted); font-size:12px; line-height:1.65; }
+    .photo-sequence { display:flex; gap:9px; overflow-x:auto; padding:2px 1px 10px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+    .photo-sequence img { display:block; flex:0 0 auto; width:100%; max-width:210px; height:auto; max-height:430px; object-fit:contain; object-position:top; border:1px solid rgba(255,255,255,.12); border-radius:13px; background:#08080c; scroll-snap-align:start; }
+    .photo-hint { margin-top:8px; color:var(--muted); font-size:10px; }
+    @media(max-width:900px) { .install-photos { grid-template-columns:1fr; } .photo-sequence img { max-width:min(58vw,230px); max-height:390px; } }
+
+    .guide-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:28px; }
+    .guide-step { display:flex; gap:16px; padding:23px; border:1px solid var(--line); border-radius:22px; background:rgba(255,255,255,.04); }
+    .step-number { flex:0 0 34px; height:34px; display:grid; place-items:center; border-radius:12px; color:#fff; font-weight:800; background:linear-gradient(135deg,#9b7bff,#6541d8); }
+    .guide-step h3 { margin:2px 0 7px; font-size:15px; }
+    .guide-step p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+    .guide-note { margin-top:18px; padding:18px 20px; border:1px solid rgba(246,190,90,.2); background:rgba(246,190,90,.055); border-radius:18px; color:#d8c9a9; font-size:12px; line-height:1.7; }
+    .guide-note strong { color:#f2d9a5; }
+    @media(max-width:650px) { .guide-grid { grid-template-columns:1fr; } .guide-step { padding:19px; } }
+
+    @media(max-width:800px) {
+      .links { display:none; } .hero { grid-template-columns:1fr; padding:70px 0 50px; text-align:center; }
+      .hero .eyebrow,.hero-actions { justify-content:flex-start; } .lead { margin:0; } .feature-grid { grid-template-columns:1fr 1fr; }
+      .showcase-band { grid-template-columns:1fr; gap:28px; padding:22px; }
+    }
+    @media(max-width:520px) {
+      .wrap { width:min(100% - 30px,var(--max)); } .nav-inner { height:66px; }
+      .nav-cta { padding:10px 14px; font-size:11px; } .brand { font-size:12px; }
+      .hero { padding-top:55px; } h1 { font-size:53px; } .lead { font-size:14px; }
+      section { padding:70px 0; } .feature-grid { grid-template-columns:1fr; } .feature { min-height:0; }
+      .footer-inner { flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <!-- Replace the placeholder images in /assets with your own files. -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home"><img src="assets/kurozen-logo.png" alt="KUROZEN logo" onerror="this.style.display='none'">KUROZEN</a>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#features">Features</a><a href="#install">Install guide</a><a href="#download">Download</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/kurozen-dev/KUROZEN-KEYBOARD/releases">Get the keyboard ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">KUROZEN KEYBOARD · ANDROID</div>
+        <h1>Every keystroke.<br><span>Your signature.</span></h1>
+        <p class="lead">A keyboard built to feel like yours. Make every conversation more personal with expressive visuals, thoughtful tools and a typing experience designed around you.</p>
+        <div class="hero-actions">
+          <a class="primary" href="https://github.com/kurozen-dev/KUROZEN-KEYBOARD/releases">Download for Android <span>↓</span></a>
+          <a class="secondary" href="https://github.com/kurozen-dev/KUROZEN-KEYBOARD">Explore on GitHub ↗</a>
+        </div>
+        <div class="micro">A KUROZEN creation · Designed for what's next.</div>
+      </div>
+    </section>
+
+    <section class="wrap" id="features">
+      <div class="section-head reveal">
+        <div class="eyebrow">MADE FOR YOUR FLOW</div>
+        <h2>More than a place<br>to type.</h2>
+        <p>Useful features, expressive customization and little details that make everyday typing feel different.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal"><div class="feature-icon">◈</div><h3>Make it yours</h3><p>Personalize the keyboard with themes and visual styles that match your mood.</p></article>
+        <article class="feature reveal"><div class="feature-icon">▶</div><h3>Video keyboard</h3><p>Bring motion to your typing space with your own custom keyboard video backgrounds.</p></article>
+        <article class="feature reveal"><div class="feature-icon">✦</div><h3>Singlish support</h3><p>Type naturally with helpful Singlish-to-Sinhala transliteration.</p></article>
+        <article class="feature reveal"><div class="feature-icon">☺</div><h3>Express more</h3><p>Keep emojis and expressive tools close while you chat.</p></article>
+        <article class="feature reveal"><div class="feature-icon">▤</div><h3>Clipboard tools</h3><p>Access copied text more conveniently with built-in clipboard features.</p></article>
+        <article class="feature reveal"><div class="feature-icon">⌁</div><h3>Thoughtful feedback</h3><p>Enjoy tactile feedback and smooth interactions as you type.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="experience"></section>
+
+
+    <section class="wrap install-guide" id="install">
+      <div class="section-head reveal">
+        <div class="eyebrow">EASY TO GET STARTED</div>
+        <h2>Install KUROZEN<br>in a few simple steps.</h2>
+        <p>Downloading outside Google Play takes a few extra taps. Follow this visual guide to install the official KUROZEN Keyboard APK.</p>
+      </div>
+      <div class="install-photos reveal">
+        <article class="install-photo">
+          <h3>01 — Download the APK</h3>
+          <p>On the GitHub release page, scroll to <strong>Assets</strong> and tap the KUROZEN Keyboard APK file. Wait for the download to finish.</p>
+          <div class="photo-sequence">
+            <img src="assets/install-download.jpg" alt="Android Downloads screen showing the KUROZEN Keyboard APK downloading">
+          </div>
+          <div class="photo-hint">Screenshot 1 of 6 · Your Downloads screen may look different.</div>
+        </article>
+        <article class="install-photo">
+          <h3>02 — Allow Chrome to install</h3>
+          <p>If Android asks, open <strong>Install unknown apps</strong> for the app you used to download the APK (Chrome in this example), then enable <strong>Allow from this source</strong>. Return to the installer and tap <strong>Install</strong>.</p>
+          <div class="photo-sequence">
+            <img src="assets/install-permission-off.jpg" alt="Chrome Install Unknown Apps settings with Allow From This Source turned off">
+            <img src="assets/install-permission-on.jpg" alt="Chrome install permission enabled and KUROZEN Keyboard install prompt">
+          </div>
+          <div class="photo-hint">Screenshots 2–3 of 6 · Only allow the source you trust.</div>
+        </article>
+        <article class="install-photo">
+          <h3>03 — Scan, then finish installing</h3>
+          <p>Google Play Protect may recommend a scan because the app is new to it. Choose <strong>Scan app</strong>. If the scan reports the app is safe, tap <strong>Install</strong>. When Android says <strong>App installed</strong>, tap <strong>Open</strong>.</p>
+          <div class="photo-sequence">
+            <img src="assets/install-play-protect-scan.jpg" alt="Google Play Protect recommending an app scan for KUROZEN Keyboard">
+            <img src="assets/install-play-protect-safe.jpg" alt="Google Play Protect reports KUROZEN Keyboard looks safe and offers Install">
+            <img src="assets/install-complete.jpg" alt="Android confirmation that KUROZEN Keyboard is installed">
+          </div>
+          <div class="photo-hint">Screenshots 4–6 of 6 · If a scan reports a problem, do not bypass the warning; contact KUROZEN support.</div>
+        </article>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-step reveal">
+          <div class="step-number">1</div>
+          <div><h3>Open the official release</h3><p>Tap <strong>Download for Android</strong> or visit the official KUROZEN GitHub Releases page. Choose the latest APK asset and download it.</p></div>
+        </article>
+        <article class="guide-step reveal">
+          <div class="step-number">2</div>
+          <div><h3>Open the downloaded APK</h3><p>When the download finishes, tap the APK in your browser's Downloads list or your phone's Files app.</p></div>
+        </article>
+        <article class="guide-step reveal">
+          <div class="step-number">3</div>
+          <div><h3>Allow this source, if asked</h3><p>Android may ask you to allow your browser or Files app to install apps. Open that setting and enable <strong>Allow from this source</strong> for that app only, then return to the installer.</p></div>
+        </article>
+        <article class="guide-step reveal">
+          <div class="step-number">4</div>
+          <div><h3>Install and set up</h3><p>When Android confirms <strong>App installed</strong>, tap <strong>Open</strong>. In KUROZEN Keyboard, tap <strong>Enable Keyboard</strong>, then <strong>Select Keyboard</strong> and choose KUROZEN Keyboard.</p></div>
+        </article>
+      </div>
+      <div class="guide-note reveal"><strong>Stay safe:</strong> Only download APKs from the official KUROZEN repository. Android menus differ by phone and version. If Google Play Protect recommends a scan, run it. If it reports a problem or cannot verify the app, do not bypass the warning; verify the APK with the official release and contact KUROZEN support.</div>
+      <div style="text-align:center;margin-top:28px" class="reveal">
+        <a class="primary" href="https://github.com/kurozen-dev/KUROZEN-KEYBOARD/releases">Go to official downloads ↗</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="download">
+      <div class="download reveal">
+        <div class="eyebrow" style="justify-content:center">READY WHEN YOU ARE</div>
+        <h2>Your keyboard.<br><span style="color:#b69aff">Your rules.</span></h2>
+        <p>Get the latest KUROZEN Keyboard release from the official GitHub repository.</p>
+        <a class="primary" href="https://github.com/kurozen-dev/KUROZEN-KEYBOARD/releases">View latest release ↗</a>
+        <p style="font-size:11px;margin-top:20px;margin-bottom:0">Check the release notes and installation information before installing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> KUROZEN. All rights reserved.</span>
+      <span>Designed for what's next.</span>
+      <a href="https://github.com/kurozen-dev/KUROZEN-KEYBOARD">GitHub repository ↗</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
